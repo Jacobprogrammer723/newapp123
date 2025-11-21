@@ -104,6 +104,7 @@ model Card {
   updatedAt   DateTime @updatedAt
 
   deck        Deck        @relation(fields: [deckId], references: [id], onDelete: Cascade)
+  chunk       Chunk?      @relation(fields: [chunkId], references: [id], onDelete: SetNull)
   reviewLogs  ReviewLog[]
 
   @@index([deckId])
