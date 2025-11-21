@@ -29,8 +29,8 @@ export class SM2SRS {
     let { easeFactor, interval, repetitions } = current;
     const now = new Date();
 
-    // Quality is 0-5 scale, convert to 0-4 for SM-2
-    const q = Math.max(0, Math.min(4, Math.floor(quality)));
+    // Clamp quality to SM-2 0-5 scale while accepting any numeric input
+    const q = Math.max(0, Math.min(5, Math.round(quality)));
 
     if (q < 3) {
       // Failed - restart
@@ -50,6 +50,11 @@ export class SM2SRS {
 
     // Update ease factor based on quality
     easeFactor = easeFactor + (0.1 - (5 - q) * (0.08 + (5 - q) * 0.02));
+
+    // Reward strong recall slightly to encourage growth over time
+    if (q >= 4) {
+      easeFactor += 0.05;
+    }
 
     // Ensure ease factor doesn't go below 1.3
     easeFactor = Math.max(1.3, easeFactor);
